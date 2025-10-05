@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+pnpm-lock.yaml
+package-lock.json
+.yarn/
+.yarnrc.yml
+
+# Vite builds
+client/dist/
+client/.vite/
+client/.cache/
+
+# Server-built SPA (if you ever output here)
+client-dist/
+
+# Env and secrets
+server/.env
+client/.env
+
+# OS/editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
