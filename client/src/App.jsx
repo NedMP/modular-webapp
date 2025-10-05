@@ -37,22 +37,30 @@ export default function App() {
   const visibleMods = mods.filter(m => user.acl?.[m.id]?.read);
 
   return (
-    <div className="d-flex" style={{minHeight:'100vh'}}>
-      <Sidebar
-        visible={sidebar}
-        modules={visibleMods}
-        current={current}
-        onSelect={setCurrent}
-        onToggle={() => setSidebar(!sidebar)}
-        onLogout={async () => { await logout(); location.reload(); }}
-      />
-      <div className="flex-grow-1">
-        <div className="border-bottom p-2 d-flex justify-content-between align-items-center">
-          <div><strong>{mods.find(m=>m.id===current)?.name || 'Dashboard'}</strong></div>
-          <button className="btn btn-sm btn-outline-secondary" onClick={()=>setSidebar(!sidebar)}>Toggle Sidebar</button>
+    <>
+      <button
+        className="btn btn-outline-secondary position-fixed top-0 start-0 m-2"
+        onClick={() => setSidebar(s => !s)}
+        aria-label="Toggle sidebar"
+      >
+        Menu
+      </button>
+
+      <div className="d-flex" style={{minHeight:'100vh'}}>
+        <Sidebar
+          visible={sidebar}
+          modules={visibleMods}
+          current={current}
+          onSelect={setCurrent}
+          onLogout={async () => { await logout(); location.reload(); }}
+        />
+        <div className="flex-grow-1">
+          <div className="border-bottom p-2 d-flex justify-content-between align-items-center">
+            <div><strong>{mods.find(m=>m.id===current)?.name || 'Dashboard'}</strong></div>
+          </div>
+          {renderModule()}
         </div>
-        {renderModule()}
       </div>
-    </div>
+    </>
   );
 }
